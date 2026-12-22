@@ -570,6 +570,9 @@
   <macro name="court">
     <choose>
       <if variable="number"/>
+      <else-if variable="genre">
+        <!-- OSCOLA 5 s 4.3: international decisions (with a decision type in Genre) take no court after the report series -->
+      </else-if>
       <else-if type="legal_case">
         <text prefix="(" strip-periods="true" suffix=")" variable="authority"/>
       </else-if>
