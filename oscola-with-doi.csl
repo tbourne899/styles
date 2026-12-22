@@ -307,11 +307,11 @@
   <!-- Titles -->
   <macro name="title">
     <choose>
-      <if match="any" type="book motion_picture treaty">
+      <if match="any" type="book motion_picture">
         <text font-style="italic" text-case="title" variable="title"/>
       </if>
-      <else-if match="any" type="bill hearing legislation regulation">
-        <!-- OSCOLA 5 s 3.7.8: Hansard titles (Zotero Hearing) are roman, as typed -->
+      <else-if match="any" type="bill hearing legislation regulation treaty">
+        <!-- OSCOLA 5 ss 3.7.8, 4.1.1: Hansard and treaty titles are roman, as typed -->
         <text variable="title"/>
       </else-if>
       <else-if type="legal_case">
@@ -331,10 +331,10 @@
   </macro>
   <macro name="title-short">
     <choose>
-      <if match="any" type="book motion_picture treaty">
+      <if match="any" type="book motion_picture">
         <text font-style="italic" form="short" text-case="title" variable="title"/>
       </if>
-      <else-if match="any" type="bill hearing legislation regulation">
+      <else-if match="any" type="bill hearing legislation regulation treaty">
         <text form="short" variable="title"/>
       </else-if>
       <else-if type="legal_case">
