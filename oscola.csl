@@ -541,14 +541,25 @@
             <choose>
               <if type="speech">
                 <!-- OSCOLA 5 ss 3.7.3, 3.7.5: Zotero exports Meeting Name as event-title and Place as publisher-place -->
-                <choose>
-                  <if variable="event-title">
-                    <text variable="event-title"/>
-                  </if>
-                  <else>
-                    <text variable="event"/>
-                  </else>
-                </choose>
+                <group delimiter=" ">
+                  <!-- OSCOLA 5 s 3.7.3: "Speech at", "Lecture at" from Type (genre) -->
+                  <group delimiter=" ">
+                    <text variable="genre"/>
+                    <choose>
+                      <if match="any" variable="event-title event">
+                        <text value="at"/>
+                      </if>
+                    </choose>
+                  </group>
+                  <choose>
+                    <if variable="event-title">
+                      <text variable="event-title"/>
+                    </if>
+                    <else>
+                      <text variable="event"/>
+                    </else>
+                  </choose>
+                </group>
                 <choose>
                   <if variable="event-place">
                     <text variable="event-place"/>
