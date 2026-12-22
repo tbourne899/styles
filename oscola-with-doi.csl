@@ -915,7 +915,7 @@
       <else-if variable="DOI">
         <text prefix="DOI: " variable="DOI"/>
       </else-if>
-      <else-if match="any" type="article-journal article-magazine article-newspaper book chapter entry-encyclopedia paper-conference"/>
+      <else-if match="any" type="article-journal article-magazine article-newspaper book chapter paper-conference"/>
       <else-if variable="URL">
         <group delimiter=" ">
           <text prefix="&lt;" suffix="&gt;" variable="URL"/>
