@@ -588,7 +588,18 @@
         <!-- OSCOLA 5 s 4.3: international decisions (with a decision type in Genre) take no court after the report series -->
       </else-if>
       <else-if type="legal_case">
-        <text prefix="(" strip-periods="true" suffix=")" variable="authority"/>
+        <choose>
+          <if match="none" variable="container-title volume page">
+            <!-- OSCOLA 5 s 2.1.4: an unreported case without a neutral citation takes the court and the date -->
+            <group delimiter=", " prefix="(" suffix=")">
+              <text strip-periods="true" variable="authority"/>
+              <date form="text" variable="issued"/>
+            </group>
+          </if>
+          <else>
+            <text prefix="(" strip-periods="true" suffix=")" variable="authority"/>
+          </else>
+        </choose>
       </else-if>
     </choose>
   </macro>
