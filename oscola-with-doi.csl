@@ -371,7 +371,16 @@
         </choose>
       </if>
       <else-if type="bill">
-        <text macro="issued-year" prefix="(" suffix=")"/>
+        <choose>
+          <if variable="chapter-number">
+            <!-- OSCOLA 5 s 2.4.5: the Parliamentary session in brackets (Zotero Session) -->
+            <text prefix="(" suffix=")" variable="chapter-number"/>
+          </if>
+          <else>
+            <!-- OSCOLA 5 ss 2.4.6, 2.4.8: Welsh and NI Assembly Bills take the bare year -->
+            <text macro="issued-year"/>
+          </else>
+        </choose>
       </else-if>
       <else-if match="none" type="article-journal article-magazine legal_case"/>
       <else-if type="legal_case" variable="genre">
