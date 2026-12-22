@@ -363,6 +363,18 @@
         <text macro="issued-year" prefix="(" suffix=")"/>
       </else-if>
       <else-if match="none" type="article-journal article-magazine legal_case"/>
+      <else-if type="legal_case" variable="genre">
+        <!-- OSCOLA 5 ss 4.2.6, 4.3, 4.4: an unreported international decision is dated in full after its
+          number (case-date), not by a year in square brackets -->
+        <choose>
+          <if variable="container-title volume">
+            <text macro="issued-year" prefix="(" suffix=")"/>
+          </if>
+          <else-if variable="container-title">
+            <text macro="issued-year" prefix="[" suffix="]"/>
+          </else-if>
+        </choose>
+      </else-if>
       <else-if variable="authority number">
         <text macro="issued-year" prefix="[" suffix="]"/>
       </else-if>
@@ -502,6 +514,18 @@
     <choose>
       <if type="legal_case">
         <text prefix="(" suffix=")" variable="genre"/>
+      </if>
+    </choose>
+  </macro>
+  <macro name="case-date">
+    <!-- OSCOLA 5 ss 4.2.6, 4.3, 4.4: full date after the number of an unreported international decision -->
+    <choose>
+      <if type="legal_case" variable="genre number">
+        <choose>
+          <if match="none" variable="container-title">
+            <date form="text" prefix="(" suffix=")" variable="issued"/>
+          </if>
+        </choose>
       </if>
     </choose>
   </macro>
@@ -815,6 +839,7 @@
                   <text macro="jurisdiction-note"/>
                   <text macro="bill-number"/>
                   <text macro="article-case-info"/>
+                  <text macro="case-date"/>
                   <text macro="publisher"/>
                 </group>
               </group>
