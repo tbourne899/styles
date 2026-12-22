@@ -773,6 +773,22 @@
       </if>
     </choose>
   </macro>
+  <macro name="history-legislation">
+    <!-- OSCOLA 5 s 2.4.9: "as amended by" for assimilated law, typed in History -->
+    <choose>
+      <if type="legislation">
+        <text variable="references"/>
+      </if>
+    </choose>
+  </macro>
+  <macro name="history-case">
+    <!-- OSCOLA 5 ss 2.1.2, 2.1.8: later history of a case (affd, revd, sub nom), typed in History -->
+    <choose>
+      <if type="legal_case">
+        <text prefix=", " variable="references"/>
+      </if>
+    </choose>
+  </macro>
   <macro name="locator-legislation">
     <!-- OSCOLA 5 ss 2.4.2, 2.4.5, 3.7.8, 4.1.1: a comma before the pinpoint of a statute, Bill, Hansard or treaty -->
     <choose>
@@ -926,45 +942,51 @@
         </if>
         <else>
           <group delimiter=" ">
-            <group delimiter=", ">
+            <group>
               <group delimiter=" ">
                 <group delimiter=", ">
-                  <text macro="author-note"/>
                   <group delimiter=" ">
-                    <text macro="title"/>
-                    <text macro="case-genre"/>
-                    <text macro="bill-container"/>
-                    <text macro="book-container"/>
+                    <group delimiter=", ">
+                      <text macro="author-note"/>
+                      <group delimiter=" ">
+                        <text macro="title"/>
+                        <text macro="case-genre"/>
+                        <text macro="bill-container"/>
+                        <text macro="book-container"/>
+                      </group>
+                      <text macro="volume-book"/>
+                      <text macro="looseleaf-note"/>
+                    </group>
+                    <group delimiter=" ">
+                      <text macro="date-parenthesis"/>
+                      <text macro="jurisdiction-note"/>
+                      <text macro="bill-number"/>
+                      <text macro="article-case-info"/>
+                      <text macro="case-date"/>
+                      <text macro="publisher"/>
+                      <text macro="treaty-series"/>
+                      <choose>
+                        <if variable="title-short">
+                          <text macro="treaty-short-title"/>
+                        </if>
+                      </choose>
+                    </group>
                   </group>
-                  <text macro="volume-book"/>
-                  <text macro="looseleaf-note"/>
+                  <text macro="treaty-catchall"/>
+                  <text macro="legislation-number"/>
+                  <text macro="history-legislation"/>
+                  <text macro="locator-legislation"/>
                 </group>
-                <group delimiter=" ">
-                  <text macro="date-parenthesis"/>
-                  <text macro="jurisdiction-note"/>
-                  <text macro="bill-number"/>
-                  <text macro="article-case-info"/>
-                  <text macro="case-date"/>
-                  <text macro="publisher"/>
-                  <text macro="treaty-series"/>
-                  <choose>
-                    <if variable="title-short">
-                      <text macro="treaty-short-title"/>
-                    </if>
-                  </choose>
+                <group delimiter=", ">
+                  <group delimiter=" ">
+                    <text macro="page-first"/>
+                    <text macro="court"/>
+                    <text macro="locator-space"/>
+                  </group>
+                  <text macro="locator-comma"/>
                 </group>
               </group>
-              <text macro="treaty-catchall"/>
-              <text macro="legislation-number"/>
-              <text macro="locator-legislation"/>
-            </group>
-            <group delimiter=", ">
-              <group delimiter=" ">
-                <text macro="page-first"/>
-                <text macro="court"/>
-                <text macro="locator-space"/>
-              </group>
-              <text macro="locator-comma"/>
+              <text macro="history-case"/>
             </group>
             <text macro="URL"/>
           </group>
