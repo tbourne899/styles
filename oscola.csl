@@ -375,6 +375,20 @@
           </else-if>
         </choose>
       </else-if>
+      <else-if type="legal_case" variable="number">
+        <!-- a docket number (such as an ECLI) with no court and no report takes no year (OSCOLA 5 s 4.4.2) -->
+        <choose>
+          <if variable="authority">
+            <text macro="issued-year" prefix="[" suffix="]"/>
+          </if>
+          <else-if variable="volume">
+            <text macro="issued-year" prefix="(" suffix=")"/>
+          </else-if>
+          <else-if variable="container-title">
+            <text macro="issued-year" prefix="[" suffix="]"/>
+          </else-if>
+        </choose>
+      </else-if>
       <else-if variable="authority number">
         <text macro="issued-year" prefix="[" suffix="]"/>
       </else-if>
@@ -558,14 +572,14 @@
           <!--
             OSCOLA 5 s 4.4.2: EU Court of Justice cases should be cited by ECLI where available,
             omitting the ECR citation. Store the ECLI in the 'number' field (e.g. EU:C:1995:441)
-            and leave 'volume', 'container-title' and 'page' blank. CSL cannot suppress volume/page
+            and leave 'authority' (Court), 'volume', 'container-title' and 'page' blank. CSL cannot suppress volume/page
             fields based on the value of 'number', so this is a data-entry convention: when 'number'
             contains an ECLI and the ECR fields are left blank, only the ECLI will be rendered.
             UK domestic cases with both a docket number and a law report citation should store
             the docket number in 'number' and the law report in 'volume'/'container-title'/'page' as normal.
           -->
           <choose>
-            <if variable="authority number">
+            <if variable="number">
               <group delimiter=" ">
                 <text form="short" strip-periods="true" variable="authority"/>
                 <text variable="number"/>
