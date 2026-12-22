@@ -131,14 +131,16 @@
       </else-if>
       <else-if type="broadcast">
         <!--
-          OSCOLA 5 s 3.7.2: podcast — use personal author if present; fall back to
-          publisher/series name. Store the personal author in 'author', or the series/
-          network name in 'publisher' if there is no individual author.
+          OSCOLA 5 s 3.7.2: podcast — use personal author if present; fall back to the
+          Podcaster (host), then publisher, then the Series Title (collection-title),
+          which is where Zotero's Podcast item stores the podcast name.
         -->
         <names variable="author">
           <name initialize="false"/>
           <substitute>
+            <names variable="host"/>
             <text variable="publisher"/>
+            <text variable="collection-title"/>
           </substitute>
         </names>
       </else-if>
@@ -202,7 +204,9 @@
         <names variable="author">
           <name form="short"/>
           <substitute>
+            <names variable="host"/>
             <text variable="publisher"/>
+            <text variable="collection-title"/>
           </substitute>
         </names>
       </else-if>
@@ -254,7 +258,9 @@
         <names variable="author">
           <name name-as-sort-order="all" sort-separator=" "/>
           <substitute>
+            <names variable="host"/>
             <text variable="publisher"/>
+            <text variable="collection-title"/>
           </substitute>
         </names>
       </else-if>
