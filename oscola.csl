@@ -48,6 +48,7 @@
         <single>cl</single>
         <multiple>cls</multiple>
       </term>
+      <term name="original-work-published">first published</term>
       <term form="short" name="translator">
         <single>tr.</single>
         <multiple>trs.</multiple>
@@ -492,7 +493,7 @@
           <text variable="genre"/>
           <choose>
             <if match="any" variable="event-title event">
-              <text value="at"/>
+              <text term="at"/>
             </if>
           </choose>
         </group>
@@ -581,7 +582,7 @@
               <if type="book">
                 <!-- OSCOLA 5 s 3.2.5: a recent edition of an older work (Zotero Original Date) -->
                 <group delimiter=" ">
-                  <text value="first published"/>
+                  <text term="original-work-published"/>
                   <date date-parts="year" form="numeric" variable="original-date"/>
                 </group>
               </if>
