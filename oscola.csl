@@ -864,6 +864,7 @@
       <else-if type="treaty" variable="title-short">
         <text macro="label-locator"/>
       </else-if>
+      <else-if type="report" variable="number"/>
       <else-if match="any" type="article-journal article-magazine bill book hearing legislation regulation treaty"/>
       <else>
         <text macro="label-locator"/>
@@ -907,6 +908,10 @@
     <choose>
       <if type="treaty" variable="title-short"/>
       <else-if match="any" type="bill hearing legislation regulation treaty">
+        <text macro="label-locator"/>
+      </else-if>
+      <else-if type="report" variable="number">
+        <!-- OSCOLA 5 ss 3.6, 4.2.4, 4.4.3: a comma between a document or paper number and the pinpoint -->
         <text macro="label-locator"/>
       </else-if>
     </choose>
