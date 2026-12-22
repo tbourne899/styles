@@ -688,6 +688,14 @@
       </else>
     </choose>
   </macro>
+  <macro name="legislation-number">
+    <!-- OSCOLA 5 ss 2.5.1-2.5.6: SI, SSI, SR and SR &amp; O number after a comma (Public Law Number in Zotero) -->
+    <choose>
+      <if type="legislation">
+        <text variable="number"/>
+      </if>
+    </choose>
+  </macro>
   <macro name="locator-legislation">
     <choose>
       <if match="any" type="legislation regulation">
@@ -858,6 +866,7 @@
                 </group>
               </group>
               <text macro="treaty-catchall"/>
+              <text macro="legislation-number"/>
               <text macro="locator-legislation"/>
             </group>
             <group delimiter=", ">
@@ -908,6 +917,7 @@
             </group>
           </group>
           <text macro="treaty-catchall"/>
+          <text macro="legislation-number"/>
         </group>
         <group delimiter=" ">
           <text macro="page-first"/>
