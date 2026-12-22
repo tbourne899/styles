@@ -304,9 +304,13 @@
   <!-- Titles -->
   <macro name="title">
     <choose>
-      <if match="any" type="book motion_picture">
-        <text font-style="italic" variable="title"/>
+      <if type="motion_picture" variable="URL">
+        <!-- OSCOLA 5 s 3.7.1: an online video is cited like a web page, title in inverted commas -->
+        <text quotes="true" variable="title"/>
       </if>
+      <else-if match="any" type="book motion_picture">
+        <text font-style="italic" variable="title"/>
+      </else-if>
       <else-if match="any" type="bill hearing legislation regulation treaty">
         <!-- OSCOLA 5 ss 3.7.8, 4.1.1: Hansard and treaty titles are roman, as typed -->
         <text variable="title"/>
@@ -345,9 +349,13 @@
   </macro>
   <macro name="title-short">
     <choose>
-      <if match="any" type="book motion_picture">
-        <text font-style="italic" form="short" variable="title"/>
+      <if type="motion_picture" variable="URL">
+        <!-- OSCOLA 5 s 3.7.1: an online video is cited like a web page, title in inverted commas -->
+        <text form="short" quotes="true" variable="title"/>
       </if>
+      <else-if match="any" type="book motion_picture">
+        <text font-style="italic" form="short" variable="title"/>
+      </else-if>
       <else-if match="any" type="bill hearing legislation regulation treaty">
         <text form="short" variable="title"/>
       </else-if>
@@ -550,6 +558,18 @@
             <date form="text" variable="issued"/>
           </else-if>
           <else-if match="any" type="bill legislation"/>
+          <else-if type="motion_picture" variable="URL">
+            <!-- OSCOLA 5 s 3.7.1: (*YouTube*, 18 December 2019) from Studio (publisher) or container-title -->
+            <choose>
+              <if variable="container-title">
+                <text font-style="italic" variable="container-title"/>
+              </if>
+              <else>
+                <text font-style="italic" variable="publisher"/>
+              </else>
+            </choose>
+            <text macro="issued-full"/>
+          </else-if>
           <else-if match="any" type="article book chapter entry-dictionary entry-encyclopedia interview manuscript motion_picture paper-conference post-weblog report speech thesis webpage">
             <choose>
               <if type="book">
