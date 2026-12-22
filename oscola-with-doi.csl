@@ -508,10 +508,10 @@
             -->
             <choose>
               <if variable="container-title">
-                <text variable="container-title"/>
+                <text font-style="italic" variable="container-title"/>
               </if>
               <else>
-                <text variable="publisher"/>
+                <text font-style="italic" variable="publisher"/>
               </else>
             </choose>
             <date form="text" variable="issued"/>
