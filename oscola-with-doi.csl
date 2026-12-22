@@ -700,7 +700,25 @@
             </if>
           </choose>
           <group delimiter=" ">
-            <text variable="volume"/>
+            <choose>
+              <if type="article-journal">
+                <!-- OSCOLA 5 s 3.3: issue number for journals paginated by issue: 1(1) EJLT; [2022] 1 UNSWLJ Forum -->
+                <choose>
+                  <if variable="volume">
+                    <group>
+                      <text variable="volume"/>
+                      <text prefix="(" suffix=")" variable="issue"/>
+                    </group>
+                  </if>
+                  <else>
+                    <text variable="issue"/>
+                  </else>
+                </choose>
+              </if>
+              <else>
+                <text variable="volume"/>
+              </else>
+            </choose>
             <choose>
               <if type="legal_case" variable="container-title">
                 <choose>
