@@ -305,7 +305,7 @@
   <macro name="title">
     <choose>
       <if match="any" type="book motion_picture">
-        <text font-style="italic" text-case="title" variable="title"/>
+        <text font-style="italic" variable="title"/>
       </if>
       <else-if match="any" type="bill hearing legislation regulation treaty">
         <!-- OSCOLA 5 ss 3.7.8, 4.1.1: Hansard and treaty titles are roman, as typed -->
@@ -322,13 +322,13 @@
       </else-if>
       <else-if type="thesis">
         <!-- OSCOLA 5 s 3.7.6: thesis titles are italicised, not in inverted commas -->
-        <text font-style="italic" text-case="title" variable="title"/>
+        <text font-style="italic" variable="title"/>
       </else-if>
       <else-if type="post">
         <!-- OSCOLA 5 s 3.7.1: social media posts carry no title; the handle is the author -->
       </else-if>
       <else>
-        <text quotes="true" text-case="title" variable="title"/>
+        <text quotes="true" variable="title"/>
       </else>
     </choose>
   </macro>
@@ -346,7 +346,7 @@
   <macro name="title-short">
     <choose>
       <if match="any" type="book motion_picture">
-        <text font-style="italic" form="short" text-case="title" variable="title"/>
+        <text font-style="italic" form="short" variable="title"/>
       </if>
       <else-if match="any" type="bill hearing legislation regulation treaty">
         <text form="short" variable="title"/>
@@ -356,13 +356,13 @@
       </else-if>
       <else-if type="thesis">
         <!-- OSCOLA 5 s 3.7.6: thesis titles are italicised, not in inverted commas -->
-        <text font-style="italic" form="short" text-case="title" variable="title"/>
+        <text font-style="italic" form="short" variable="title"/>
       </else-if>
       <else-if type="post">
         <!-- OSCOLA 5 s 3.7.1: social media posts carry no title -->
       </else-if>
       <else>
-        <text form="short" quotes="true" text-case="title" variable="title"/>
+        <text form="short" quotes="true" variable="title"/>
       </else>
     </choose>
   </macro>
