@@ -357,7 +357,18 @@
   <macro name="date-parenthesis">
     <choose>
       <if type="legislation">
-        <text macro="issued-year"/>
+        <choose>
+          <if variable="container-title">
+            <!-- OSCOLA 5 ss 2.4.9, 4.4.1: EU legislation, [year] and the OJ reference typed in Code -->
+            <group delimiter=" ">
+              <text macro="issued-year" prefix="[" suffix="]"/>
+              <text variable="container-title"/>
+            </group>
+          </if>
+          <else>
+            <text macro="issued-year"/>
+          </else>
+        </choose>
       </if>
       <else-if type="bill">
         <text macro="issued-year" prefix="(" suffix=")"/>
