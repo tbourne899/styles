@@ -92,12 +92,9 @@
     </group>
   </macro>
   <macro name="label-volume">
+    <!-- OSCOLA 5 s 3.2.1: "vol" before roman as well as arabic volume numbers ("vol XV") -->
     <group delimiter=" ">
-      <choose>
-        <if is-numeric="volume">
-          <label form="short" strip-periods="true" variable="volume"/>
-        </if>
-      </choose>
+      <text form="short" strip-periods="true" term="volume"/>
       <text variable="volume"/>
     </group>
   </macro>
