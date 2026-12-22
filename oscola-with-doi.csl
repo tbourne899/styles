@@ -601,10 +601,37 @@
   <macro name="book-container">
     <choose>
       <if match="any" type="chapter entry-encyclopedia paper-conference">
-        <group delimiter=", ">
-          <text macro="editor-chapter"/>
-          <text font-style="italic" variable="container-title"/>
-        </group>
+        <choose>
+          <if type="entry-encyclopedia">
+            <choose>
+              <if match="none" variable="container-author editor translator"/>
+              <else>
+                <group delimiter=", ">
+                  <text macro="editor-chapter"/>
+                  <text font-style="italic" variable="container-title"/>
+                </group>
+              </else>
+            </choose>
+          </if>
+          <else>
+            <group delimiter=", ">
+              <text macro="editor-chapter"/>
+              <text font-style="italic" variable="container-title"/>
+            </group>
+          </else>
+        </choose>
+      </if>
+    </choose>
+  </macro>
+  <macro name="encyclopedia-container">
+    <!-- OSCOLA 5 ss 3.2.7, 4.5.6: an encyclopedia with no editor follows the entry title after a comma -->
+    <choose>
+      <if type="entry-encyclopedia">
+        <choose>
+          <if match="none" variable="container-author editor translator">
+            <text font-style="italic" variable="container-title"/>
+          </if>
+        </choose>
       </if>
     </choose>
   </macro>
@@ -1007,6 +1034,7 @@
                         <text macro="bill-container"/>
                         <text macro="book-container"/>
                       </group>
+                      <text macro="encyclopedia-container"/>
                       <text macro="volume-book"/>
                       <text macro="looseleaf-note"/>
                     </group>
@@ -1069,6 +1097,7 @@
                 <text macro="bill-container"/>
                 <text macro="book-container"/>
               </group>
+              <text macro="encyclopedia-container"/>
               <text macro="volume-book"/>
               <text macro="looseleaf-note"/>
             </group>
