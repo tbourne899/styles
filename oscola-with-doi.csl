@@ -720,9 +720,13 @@
                   <text macro="locator-legislation"/>
                 </group>
                 <choose>
-                  <if match="none" type="legislation regulation">
-                    <text macro="label-locator"/>
+                  <if locator="paragraph" type="legal_case">
+                    <!-- OSCOLA 5 s 1.2.1: case paragraph pinpoints stay in square brackets in short forms -->
+                    <text prefix="[" suffix="]" variable="locator"/>
                   </if>
+                  <else-if match="none" type="legislation regulation">
+                    <text macro="label-locator"/>
+                  </else-if>
                 </choose>
               </group>
             </if>
