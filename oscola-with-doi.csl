@@ -562,6 +562,13 @@
                 <text strip-periods="true" variable="publisher"/>
                 <text macro="issued-full"/>
               </else-if>
+              <else-if type="report">
+                <!-- OSCOLA 5 ss 3.7.10, 4.2.2, 4.4.8: reports are dated as fully as the date is entered -->
+                <group delimiter=" ">
+                  <text strip-periods="true" variable="publisher"/>
+                  <text macro="issued-full"/>
+                </group>
+              </else-if>
               <else>
                 <group delimiter=" ">
                   <text strip-periods="true" variable="publisher"/>
