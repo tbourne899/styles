@@ -672,6 +672,15 @@
       </if>
     </choose>
   </macro>
+  <macro name="treaty-short-title">
+    <!-- OSCOLA 5 s 4.1.1: a treaty's defined short title in brackets after the first full citation
+      (Zotero Short Title; the pinpoint then follows without a comma) -->
+    <choose>
+      <if type="treaty">
+        <text form="short" prefix="(" quotes="true" suffix=")" variable="title"/>
+      </if>
+    </choose>
+  </macro>
   <macro name="page-first">
     <choose>
       <if type="legal_case">
@@ -747,6 +756,9 @@
       <else-if type="book" variable="publisher">
         <text macro="label-locator"/>
       </else-if>
+      <else-if type="treaty" variable="title-short">
+        <text macro="label-locator"/>
+      </else-if>
       <else-if match="any" type="article-journal article-magazine bill book hearing legislation regulation treaty"/>
       <else>
         <text macro="label-locator"/>
@@ -764,9 +776,10 @@
   <macro name="locator-legislation">
     <!-- OSCOLA 5 ss 2.4.2, 2.4.5, 3.7.8, 4.1.1: a comma before the pinpoint of a statute, Bill, Hansard or treaty -->
     <choose>
-      <if match="any" type="bill hearing legislation regulation treaty">
+      <if type="treaty" variable="title-short"/>
+      <else-if match="any" type="bill hearing legislation regulation treaty">
         <text macro="label-locator"/>
-      </if>
+      </else-if>
     </choose>
   </macro>
   <macro name="locator-comma">
@@ -877,7 +890,11 @@
                       </if>
                     </choose>
                   </group>
-                  <text macro="locator-legislation"/>
+                  <choose>
+                    <if match="any" type="bill hearing legislation regulation treaty">
+                      <text macro="label-locator"/>
+                    </if>
+                  </choose>
                 </group>
                 <choose>
                   <if locator="paragraph" type="legal_case">
@@ -930,6 +947,11 @@
                   <text macro="case-date"/>
                   <text macro="publisher"/>
                   <text macro="treaty-series"/>
+                  <choose>
+                    <if variable="title-short">
+                      <text macro="treaty-short-title"/>
+                    </if>
+                  </choose>
                 </group>
               </group>
               <text macro="treaty-catchall"/>
