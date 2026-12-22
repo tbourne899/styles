@@ -887,6 +887,14 @@
       </if>
     </choose>
   </macro>
+  <macro name="article-genre">
+    <!-- OSCOLA 5 ss 3.4, 3.5: "(note)" or "(book review)" after a case note or review ("Genre: note" in Extra) -->
+    <choose>
+      <if type="article-journal">
+        <text prefix=" (" suffix=")" variable="genre"/>
+      </if>
+    </choose>
+  </macro>
   <macro name="locator-legislation">
     <!-- OSCOLA 5 ss 2.4.2, 2.4.5, 3.7.8, 4.1.1: a comma before the pinpoint of a statute, Bill, Hansard or treaty -->
     <choose>
@@ -1086,6 +1094,7 @@
                 </group>
               </group>
               <text macro="history-case"/>
+              <text macro="article-genre"/>
             </group>
             <text macro="URL"/>
           </group>
