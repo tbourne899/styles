@@ -284,7 +284,7 @@
   </macro>
   <macro name="editor">
     <choose>
-      <if match="none" type="chapter entry-encyclopedia paper-conference">
+      <if match="none" type="chapter entry-dictionary entry-encyclopedia paper-conference">
         <names delimiter=", " variable="container-author editor translator">
           <name initialize="false"/>
           <label form="short" prefix=" " strip-periods="true"/>
@@ -517,7 +517,7 @@
             <date form="text" variable="issued"/>
           </else-if>
           <else-if match="any" type="bill legislation"/>
-          <else-if match="any" type="article book chapter entry-encyclopedia interview manuscript motion_picture paper-conference post-weblog report speech thesis webpage">
+          <else-if match="any" type="article book chapter entry-dictionary entry-encyclopedia interview manuscript motion_picture paper-conference post-weblog report speech thesis webpage">
             <choose>
               <if type="book">
                 <!-- OSCOLA 5 s 3.2.5: a recent edition of an older work (Zotero Original Date) -->
@@ -600,9 +600,9 @@
   </macro>
   <macro name="book-container">
     <choose>
-      <if match="any" type="chapter entry-encyclopedia paper-conference">
+      <if match="any" type="chapter entry-dictionary entry-encyclopedia paper-conference">
         <choose>
-          <if type="entry-encyclopedia">
+          <if match="any" type="entry-dictionary entry-encyclopedia">
             <choose>
               <if match="none" variable="container-author editor translator"/>
               <else>
@@ -624,9 +624,9 @@
     </choose>
   </macro>
   <macro name="encyclopedia-container">
-    <!-- OSCOLA 5 ss 3.2.7, 4.5.6: an encyclopedia with no editor follows the entry title after a comma -->
+    <!-- OSCOLA 5 ss 3.2.7, 3.2.8, 4.5.6: an encyclopedia or dictionary with no editor follows the entry title after a comma -->
     <choose>
-      <if type="entry-encyclopedia">
+      <if match="any" type="entry-dictionary entry-encyclopedia">
         <choose>
           <if match="none" variable="container-author editor translator">
             <text font-style="italic" variable="container-title"/>
