@@ -559,7 +559,7 @@
                 <text macro="issued-full"/>
               </else-if>
               <else-if type="article">
-                <text strip-periods="true" variable="publisher"/>
+                <!-- OSCOLA 5 s 3.6: working papers (Zotero Preprint), (year) then series and number -->
                 <text macro="issued-full"/>
               </else-if>
               <else-if type="report">
@@ -584,6 +584,10 @@
           <text strip-periods="true" variable="genre"/>
           <text variable="number"/>
         </if>
+        <else-if type="article">
+          <text strip-periods="true" variable="publisher"/>
+          <text variable="number"/>
+        </else-if>
       </choose>
     </group>
   </macro>
@@ -865,6 +869,7 @@
         <text macro="label-locator"/>
       </else-if>
       <else-if type="report" variable="number"/>
+      <else-if type="article" variable="number"/>
       <else-if match="any" type="article-journal article-magazine bill book hearing legislation regulation treaty"/>
       <else>
         <text macro="label-locator"/>
@@ -912,6 +917,9 @@
       </else-if>
       <else-if type="report" variable="number">
         <!-- OSCOLA 5 ss 3.6, 4.2.4, 4.4.3: a comma between a document or paper number and the pinpoint -->
+        <text macro="label-locator"/>
+      </else-if>
+      <else-if type="article" variable="number">
         <text macro="label-locator"/>
       </else-if>
     </choose>
