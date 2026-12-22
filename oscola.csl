@@ -44,6 +44,10 @@
         <single>s</single>
         <multiple>ss</multiple>
       </term>
+      <term form="short" name="clause">
+        <single>cl</single>
+        <multiple>cls</multiple>
+      </term>
       <term form="short" name="translator">
         <single>tr.</single>
         <multiple>trs.</multiple>
@@ -702,7 +706,7 @@
       <else-if type="book" variable="publisher">
         <text macro="label-locator"/>
       </else-if>
-      <else-if match="any" type="article-journal article-magazine book legislation regulation"/>
+      <else-if match="any" type="article-journal article-magazine bill book legislation regulation"/>
       <else>
         <text macro="label-locator"/>
       </else>
@@ -717,8 +721,9 @@
     </choose>
   </macro>
   <macro name="locator-legislation">
+    <!-- OSCOLA 5 ss 2.4.2, 2.4.5: a comma before the pinpoint of a statute or Bill -->
     <choose>
-      <if match="any" type="legislation regulation">
+      <if match="any" type="bill legislation regulation">
         <text macro="label-locator"/>
       </if>
     </choose>
@@ -838,7 +843,7 @@
                     <!-- OSCOLA 5 s 1.2.1: case paragraph pinpoints stay in square brackets in short forms -->
                     <text prefix="[" suffix="]" variable="locator"/>
                   </if>
-                  <else-if match="none" type="legislation regulation">
+                  <else-if match="none" type="bill legislation regulation">
                     <text macro="label-locator"/>
                   </else-if>
                 </choose>
