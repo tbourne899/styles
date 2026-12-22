@@ -315,7 +315,13 @@
         <text variable="title"/>
       </else-if>
       <else-if type="legal_case">
-        <text font-style="italic" strip-periods="true" variable="title"/>
+        <!-- OSCOLA 5 s 1.1.1: the case name sits in a names substitute so that Zotero's Omit Author
+          (suppress-author) can leave out a name already given in the text -->
+        <names variable="author">
+          <substitute>
+            <text font-style="italic" strip-periods="true" variable="title"/>
+          </substitute>
+        </names>
       </else-if>
       <else-if type="thesis">
         <!-- OSCOLA 5 s 3.7.6: thesis titles are italicised, not in inverted commas -->
