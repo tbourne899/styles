@@ -747,7 +747,7 @@
       <else-if type="book" variable="publisher">
         <text macro="label-locator"/>
       </else-if>
-      <else-if match="any" type="article-journal article-magazine bill book hearing legislation regulation"/>
+      <else-if match="any" type="article-journal article-magazine bill book hearing legislation regulation treaty"/>
       <else>
         <text macro="label-locator"/>
       </else>
@@ -762,9 +762,9 @@
     </choose>
   </macro>
   <macro name="locator-legislation">
-    <!-- OSCOLA 5 ss 2.4.2, 2.4.5, 3.7.8: a comma before the pinpoint of a statute, Bill or Hansard -->
+    <!-- OSCOLA 5 ss 2.4.2, 2.4.5, 3.7.8, 4.1.1: a comma before the pinpoint of a statute, Bill, Hansard or treaty -->
     <choose>
-      <if match="any" type="bill hearing legislation regulation">
+      <if match="any" type="bill hearing legislation regulation treaty">
         <text macro="label-locator"/>
       </if>
     </choose>
@@ -884,7 +884,7 @@
                     <!-- OSCOLA 5 s 1.2.1: case paragraph pinpoints stay in square brackets in short forms -->
                     <text prefix="[" suffix="]" variable="locator"/>
                   </if>
-                  <else-if match="none" type="bill hearing legislation regulation">
+                  <else-if match="none" type="bill hearing legislation regulation treaty">
                     <text macro="label-locator"/>
                   </else-if>
                 </choose>
