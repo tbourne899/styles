@@ -375,6 +375,18 @@
           </else>
         </choose>
       </if>
+      <else-if type="treaty">
+        <choose>
+          <if match="any" variable="volume page number"/>
+          <else-if variable="container-title">
+            <!-- OSCOLA 5 s 4.4.1: EU treaties, [year] and the OJ reference -->
+            <group delimiter=" ">
+              <text macro="issued-year" prefix="[" suffix="]"/>
+              <text variable="container-title"/>
+            </group>
+          </else-if>
+        </choose>
+      </else-if>
       <else-if type="bill">
         <choose>
           <if variable="chapter-number">
@@ -444,8 +456,18 @@
             <text variable="container-title"/>
             <date form="text" variable="issued"/>
           </else-if>
-          <else-if match="any" type="personal_communication treaty">
+          <else-if type="personal_communication">
             <date form="text" variable="issued"/>
+          </else-if>
+          <else-if type="treaty">
+            <choose>
+              <if match="any" variable="volume page number">
+                <date form="text" variable="issued"/>
+              </if>
+              <else-if match="none" variable="container-title">
+                <date form="text" variable="issued"/>
+              </else-if>
+            </choose>
           </else-if>
           <else-if type="post">
             <!--
@@ -632,6 +654,24 @@
       </if>
     </choose>
   </macro>
+  <macro name="treaty-series">
+    <!-- OSCOLA 5 s 4.1.1: treaty series after the date: volume, series and first page or number
+      (CSL volume, container-title, page or number) -->
+    <choose>
+      <if type="treaty">
+        <choose>
+          <if match="any" variable="volume page number">
+            <group delimiter=" ">
+              <text variable="volume"/>
+              <text variable="container-title"/>
+              <text variable="page"/>
+              <text variable="number"/>
+            </group>
+          </if>
+        </choose>
+      </if>
+    </choose>
+  </macro>
   <macro name="page-first">
     <choose>
       <if type="legal_case">
@@ -639,7 +679,7 @@
           English Reports citation typed after it ("564, 157 ER 232") -->
         <text variable="page"/>
       </if>
-      <else-if match="none" type="chapter report paper-conference">
+      <else-if match="none" type="chapter report paper-conference treaty">
         <text variable="page-first"/>
       </else-if>
     </choose>
@@ -889,6 +929,7 @@
                   <text macro="article-case-info"/>
                   <text macro="case-date"/>
                   <text macro="publisher"/>
+                  <text macro="treaty-series"/>
                 </group>
               </group>
               <text macro="treaty-catchall"/>
@@ -940,6 +981,7 @@
               <text macro="bill-number"/>
               <text macro="article-case-info"/>
               <text macro="publisher"/>
+              <text macro="treaty-series"/>
             </group>
           </group>
           <text macro="treaty-catchall"/>
