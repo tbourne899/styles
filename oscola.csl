@@ -23,10 +23,14 @@
       <name>Andrew Dunning</name>
       <uri>https://orcid.org/0000-0003-0464-5036</uri>
     </contributor>
+    <contributor>
+      <name>Trent Morrison-Francis</name>
+      <uri>https://github.com/tbourne899</uri>
+    </contributor>
     <category citation-format="note"/>
     <category field="law"/>
     <summary>Oxford University Standard for Citation of Legal Authorities, 5th edition. Updated from OSCOLA 4th by Michael Veale; original style by Sebastian Karcher and Andrew Dunning. This version does not include full stops after footnote citations, allowing the user to add sequential legal references not possible to support in CSL styles. Neither DOIs nor URLs are printed for books, book chapters, or journal, magazine and newspaper articles. For online sources such as websites, blog posts, social media posts, podcasts, working papers, reports and theses, the DOI is printed as "DOI: 10.xxxx/yyyy" where one is recorded, and otherwise the URL and date of access.</summary>
-    <updated>2026-07-27T00:00:00+00:00</updated>
+    <updated>2026-12-22T00:00:00+00:00</updated>
     <rights license="http://creativecommons.org/licenses/by-sa/3.0/">This work is licensed under a Creative Commons Attribution-ShareAlike 3.0 License</rights>
   </info>
   <locale>
