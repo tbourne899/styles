@@ -540,8 +540,23 @@
             </choose>
             <choose>
               <if type="speech">
-                <text variable="event"/>
-                <text variable="event-place"/>
+                <!-- OSCOLA 5 ss 3.7.3, 3.7.5: Zotero exports Meeting Name as event-title and Place as publisher-place -->
+                <choose>
+                  <if variable="event-title">
+                    <text variable="event-title"/>
+                  </if>
+                  <else>
+                    <text variable="event"/>
+                  </else>
+                </choose>
+                <choose>
+                  <if variable="event-place">
+                    <text variable="event-place"/>
+                  </if>
+                  <else>
+                    <text variable="publisher-place"/>
+                  </else>
+                </choose>
                 <text macro="issued-full"/>
               </if>
               <else-if type="thesis">
