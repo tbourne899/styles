@@ -155,7 +155,7 @@
           </choose>
         </group>
       </else-if>
-      <else-if match="any" type="legal_case legislation"/>
+      <else-if match="any" type="legal_case legislation treaty"/>
       <else>
         <names variable="author">
           <name initialize="false"/>
@@ -271,7 +271,7 @@
           </choose>
         </group>
       </else-if>
-      <else-if match="any" type="legal_case legislation"/>
+      <else-if match="any" type="legal_case legislation treaty"/>
       <else>
         <names variable="author">
           <name name-as-sort-order="all" sort-separator=" "/>
@@ -872,7 +872,7 @@
                     <text macro="jurisdiction-note"/>
                     <text macro="looseleaf-note"/>
                     <choose>
-                      <if match="none" type="legislation regulation">
+                      <if match="none" type="legislation regulation treaty">
                         <text macro="label-first-reference-note-number" prefix="(" suffix=")"/>
                       </if>
                     </choose>
