@@ -335,6 +335,17 @@
       </else>
     </choose>
   </macro>
+  <macro name="title-bib">
+    <!-- OSCOLA 5 s 1.6.2: case names are roman in a table of cases -->
+    <choose>
+      <if type="legal_case">
+        <text strip-periods="true" variable="title"/>
+      </if>
+      <else>
+        <text macro="title"/>
+      </else>
+    </choose>
+  </macro>
   <macro name="title-short">
     <choose>
       <if match="any" type="book motion_picture">
@@ -1048,7 +1059,7 @@
             <group delimiter=", ">
               <text macro="author-bib"/>
               <group delimiter=" ">
-                <text macro="title"/>
+                <text macro="title-bib"/>
                 <text macro="bill-container"/>
                 <text macro="book-container"/>
               </group>
