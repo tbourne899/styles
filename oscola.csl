@@ -571,9 +571,14 @@
   </macro>
   <macro name="page-first">
     <choose>
-      <if match="none" type="chapter report paper-conference">
-        <text variable="page-first"/>
+      <if type="legal_case">
+        <!-- OSCOLA 5 s 2.1.9: a case has only a first page, so print First Page whole, keeping a parallel
+          English Reports citation typed after it ("564, 157 ER 232") -->
+        <text variable="page"/>
       </if>
+      <else-if match="none" type="chapter report paper-conference">
+        <text variable="page-first"/>
+      </else-if>
     </choose>
   </macro>
   <macro name="court">
