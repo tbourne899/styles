@@ -426,6 +426,22 @@
           </else-if>
         </choose>
       </else-if>
+      <else-if type="legal_case" variable="container-title">
+        <choose>
+          <if variable="volume">
+            <text macro="issued-year" prefix="(" suffix=")"/>
+          </if>
+          <else-if match="any" variable="page number">
+            <text macro="issued-year" prefix="[" suffix="]"/>
+          </else-if>
+          <else-if variable="authority">
+            <!-- OSCOLA 5 s 2.1.4: a case reported only in a newspaper is dated in full after the paper (article-case-info) -->
+          </else-if>
+          <else>
+            <text macro="issued-year" prefix="[" suffix="]"/>
+          </else>
+        </choose>
+      </else-if>
       <else-if variable="authority number">
         <text macro="issued-year" prefix="[" suffix="]"/>
       </else-if>
@@ -637,7 +653,21 @@
             <text variable="volume"/>
             <choose>
               <if type="legal_case" variable="container-title">
-                <text form="short" strip-periods="true" variable="container-title"/>
+                <choose>
+                  <if match="any" variable="number page volume">
+                    <text form="short" strip-periods="true" variable="container-title"/>
+                  </if>
+                  <else-if match="none" variable="authority">
+                    <text form="short" strip-periods="true" variable="container-title"/>
+                  </else-if>
+                  <else>
+                    <!-- OSCOLA 5 s 2.1.4: newspaper report of a case: The Times, 28 September 1993 -->
+                    <group delimiter=", ">
+                      <text form="short" strip-periods="true" variable="container-title"/>
+                      <date form="text" variable="issued"/>
+                    </group>
+                  </else>
+                </choose>
               </if>
               <else-if type="article-journal">
                 <text form="short" strip-periods="true" variable="container-title"/>
