@@ -496,6 +496,15 @@
       </if>
     </choose>
   </macro>
+  <macro name="case-genre">
+    <!-- OSCOLA 5 ss 4.2.6, 4.3, 4.4: phase and decision type of an international decision, from Genre
+      (Extra "Genre: Judgment"). Several bracketed items are entered as "Merits) (Judgment". -->
+    <choose>
+      <if type="legal_case">
+        <text prefix="(" suffix=")" variable="genre"/>
+      </if>
+    </choose>
+  </macro>
   <macro name="bill-container">
     <choose>
       <if type="bill">
@@ -758,6 +767,7 @@
                   <text macro="author-note"/>
                   <group delimiter=" ">
                     <text macro="title"/>
+                    <text macro="case-genre"/>
                     <text macro="bill-container"/>
                     <text macro="book-container"/>
                   </group>
