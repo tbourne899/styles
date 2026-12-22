@@ -518,6 +518,15 @@
           </else-if>
           <else-if match="any" type="bill legislation"/>
           <else-if match="any" type="article book chapter entry-encyclopedia interview manuscript motion_picture paper-conference post-weblog report speech thesis webpage">
+            <choose>
+              <if type="book">
+                <!-- OSCOLA 5 s 3.2.5: a recent edition of an older work (Zotero Original Date) -->
+                <group delimiter=" ">
+                  <text value="first published"/>
+                  <date date-parts="year" form="numeric" variable="original-date"/>
+                </group>
+              </if>
+            </choose>
             <names variable="director">
               <label form="verb" suffix=" " text-case="capitalize-first"/>
               <name initialize="false"/>
